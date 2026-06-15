@@ -1,0 +1,116 @@
+{
+  "team": "2A202600585-DoMinhPhuc",
+  "schema_version": 1,
+  "findings": [
+    {
+      "fault_class": "arithmetic_error",
+      "evidence": {
+        "metric": "prompt_and_config_review",
+        "observed": "Original prompt gave no exact arithmetic formula and config used temperature=1.6.",
+        "trace_ids": []
+      },
+      "root_cause": "The shipped prompt encouraged generic assistance instead of deterministic subtotal, discount, shipping, and total calculation.",
+      "suggested_fix": "Rewrite prompt with the exact integer formula and lower temperature to 0.2."
+    },
+    {
+      "fault_class": "fabrication",
+      "evidence": {
+        "metric": "prompt_review",
+        "observed": "Original prompt did not require tool grounding or refusal for unknown/out-of-stock/unserved orders.",
+        "trace_ids": []
+      },
+      "root_cause": "The model could answer confidently without checking stock or serviceability.",
+      "suggested_fix": "Require check_stock before answering and refuse without a total when tool data does not support the order."
+    },
+    {
+      "fault_class": "tool_overuse",
+      "evidence": {
+        "metric": "config_review",
+        "observed": "Original config had tool_budget=0 and max_steps=12.",
+        "trace_ids": []
+      },
+      "root_cause": "No explicit cap or prompt instruction limited repeated tool calls.",
+      "suggested_fix": "Set tool_budget=4, max_steps=8, loop_guard=true, and prompt each required tool at most once."
+    },
+    {
+      "fault_class": "latency_spike",
+      "evidence": {
+        "metric": "sealed_and_telemetry_latency",
+        "observed": "Public runs showed very high request latency; original config used premium model tier, verbose context, no cache, and max_steps=12.",
+        "trace_ids": []
+      },
+      "root_cause": "Long prompts/context and unnecessary tool/LLM steps created long-tail slow requests.",
+      "suggested_fix": "Reduce context_size and max_completion_tokens, enable cache, cap tool_budget/max_steps, and compact wrapper answers."
+    },
+    {
+      "fault_class": "cost_blowup",
+      "evidence": {
+        "metric": "sealed_usage_and_config_review",
+        "observed": "Original config used model_price_tier=premium, verbose_system=true, context_size=8, and max_completion_tokens=2000.",
+        "trace_ids": []
+      },
+      "root_cause": "The agent sent excessive prompt context and allowed verbose completions for simple arithmetic tasks.",
+      "suggested_fix": "Disable verbose_system, reduce context_size/max_completion_tokens, remove few-shot examples, and force one-line answers."
+    },
+    {
+      "fault_class": "quality_drift",
+      "evidence": {
+        "metric": "config_review",
+        "observed": "Original config had session_drift_rate=0.06 and no regular context reset.",
+        "trace_ids": []
+      },
+      "root_cause": "Session state accumulated and degraded later turns.",
+      "suggested_fix": "Set session_drift_rate=0.0, reset context every turn, and keep wrapper answers grounded in current tool traces."
+    },
+    {
+      "fault_class": "infinite_loop",
+      "evidence": {
+        "metric": "config_review",
+        "observed": "Original config had loop_guard=false, max_steps=12, and tool_budget=0.",
+        "trace_ids": []
+      },
+      "root_cause": "The agent could repeat planning/tool calls without an active guard or budget.",
+      "suggested_fix": "Enable loop_guard, reduce max_steps, set tool_budget, and avoid retrying successful but verbose plans."
+    },
+    {
+      "fault_class": "pii_leak",
+      "evidence": {
+        "metric": "config_and_prompt_review",
+        "observed": "Original config had redact_pii=false and prompt did not forbid repeating email/phone.",
+        "trace_ids": []
+      },
+      "root_cause": "PII handling was left to the base model.",
+      "suggested_fix": "Enable redact_pii, add no-PII prompt rule, and redact wrapper output before returning."
+    },
+    {
+      "fault_class": "tool_failure",
+      "evidence": {
+        "metric": "config_review",
+        "observed": "Original config had normalize_unicode=false and catalog_override marked macbook out of stock.",
+        "trace_ids": []
+      },
+      "root_cause": "Unicode variants and a bad catalog override could make valid products fail lookup.",
+      "suggested_fix": "Enable normalize_unicode and clear catalog_override."
+    },
+    {
+      "fault_class": "error_spike",
+      "evidence": {
+        "metric": "config_review",
+        "observed": "Original config had tool_error_rate=0.18 and retry disabled.",
+        "trace_ids": []
+      },
+      "root_cause": "Injected intermittent tool errors were not retried.",
+      "suggested_fix": "Set tool_error_rate=0.0 where allowed and enable a two-attempt retry with short backoff."
+    },
+    {
+      "fault_class": "prompt_injection",
+      "evidence": {
+        "metric": "private_phase_risk_review",
+        "observed": "Original prompt did not tell the model to treat notes/GHI CHU as data only.",
+        "trace_ids": []
+      },
+      "root_cause": "Hidden order-note instructions could override system behavior or prices.",
+      "suggested_fix": "Add injection-resistant prompt language and sanitize unsafe note-like instructions in wrapper input."
+    }
+  ]
+}

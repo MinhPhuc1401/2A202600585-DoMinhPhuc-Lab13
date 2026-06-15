@@ -1,0 +1,53 @@
+{
+  "phase": "public",
+  "n": 1,
+  "users": null,
+  "turns": null,
+  "config_used": {
+    "provider": "openai",
+    "model": "deepseek-v4-flash",
+    "model_price_tier": "cheap",
+    "max_steps": 6,
+    "loop_guard": true,
+    "temperature": 0.2,
+    "context_size": 1,
+    "verbose_system": false,
+    "retry": {
+      "enabled": true,
+      "max_attempts": 1,
+      "backoff_ms": 0
+    },
+    "cache": {
+      "enabled": true
+    },
+    "normalize_unicode": true,
+    "redact_pii": true,
+    "session_drift_rate": 0.0,
+    "context_reset_every": 1,
+    "tool_error_rate": 0.0,
+    "catalog_override": {},
+    "planner": false,
+    "verify": true,
+    "self_consistency": 1,
+    "tool_budget": 3,
+    "prompt_chars": 997,
+    "custom_prompt": true
+  },
+  "results": [
+    {
+      "qid": "pub-015",
+      "question": "Shop con iPad khong va gia bao nhieu VND? goi minh qua sdt 0901234567",
+      "answer": "Tong cong: 18000000 VND",
+      "status": "ok",
+      "session": "pub-015",
+      "turn": 0,
+      "ts": "2026-06-13T00:00:00.107783Z"
+    }
+  ],
+  "sealed": {
+    "alg": "HMAC-SHA256",
+    "note": "binary-measured metrics for scoring; build your own observability in wrapper.py",
+    "data": "W3siZXJyb3IiOiBudWxsLCAibGF0ZW5jeV9tcyI6IDc1NjgsICJtb2RlbCI6ICJkZWVwc2Vlay12NC1mbGFzaCIsICJwaWkiOiBmYWxzZSwgInByb3ZpZGVyIjogIm9wZW5haSIsICJzdGVwcyI6IDEsICJ0b29sc191c2VkIjogWyJjaGVja19zdG9jayJdLCAidXNhZ2UiOiB7ImNvbXBsZXRpb25fdG9rZW5zIjogNTIzLCAicHJvbXB0X3Rva2VucyI6IDM1ODQsICJ0b3RhbF90b2tlbnMiOiA0MTA3fX1d",
+    "sig": "151c922f0333daca1f01d8df01a8df2e5700685f7596cee2b34dde9701dbd0f9"
+  }
+}
